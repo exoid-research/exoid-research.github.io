@@ -373,6 +373,7 @@ const PRESETS=['biscotti','pasta','caffè','passata','yogurt','birra','detersivo
 // marchi delle insegne, normalizzati
 const PL=['conad','sapori dintorni','verso natura','coop','fior fiore','esselunga','top esselunga','esselunga top','smart esselunga','carrefour','terre d italia','lidl','milbona','crownfield','italiamo','deluxe','combino','pilos','cien','w5','formil','freeway','solevita','fin carre','snack day','alesto','tastino','favorina','realvalle','eurospin','delizie del sole','tre mulini','land','dolciando','amo essere','fior di natura','florelli','spinforma','md','aldi','cucina nobile','milsani','choco changer','moser roth','penny','despar','despar premium','vital','pam','panorama','crai','selex','saper di sapori','vivi bene','vege','bennet','famila','iper','tigros','il gigante','basko','todis','dpiu','iperal','unes','il viaggiator goloso','tosano','prix','ard','eurospesa','sigma','decò','deco','gala','pewex','pim','dem','elite','oasi','tigre','sidis','ikea','rossotono','paghi poco','sebon','italmark','migross','galassia','emisfero','poli','superconti','todis','a o','consilia'];
 const GENERIC=new Set(['biscotti','pasta','caffe','caffè','frollini','yogurt','birra','detersivo','shampoo','tonno','cioccolato','passata','latte','olio','acqua','succo','mozzarella','prosciutto','gelato','cereali','crackers','fette','merendine','snack','assortiti','assortite','vari','varie','offerta','confezione','pomodoro','pesto','panettone','pandoro','torta','torte','pane','formaggio','salame']);
+const NONGDO=new Set(['unieuro','expert','trony','mediaworld','euronics','comet','leonardelli','ikea','jysk','obi','toys center','maury s','happy casa','mondo convenienza','risparmio casa']);
 const GROUPS=[[/^conad|petstore conad/i,'Conad'],[/coop/i,'Coop'],[/^(despar|eurospar|interspar)$/i,'Despar'],[/^carrefour/i,'Carrefour'],[/^(pam|panorama)$/i,'Pam Panorama']];
 
 const $=s=>document.querySelector(s);
@@ -437,6 +438,9 @@ async function run(){
 function analyse(){
   let offers=STATE.offers.map(o=>({...o}));
   if(!offers.length){$('#status').innerHTML='Nessuna offerta trovata con queste parole. Prova un sinonimo o una parola più generale.';$('#res').style.display='none';return}
+  // fuori le catene di elettronica, arredo e giocattoli: non sono il canale del trade marketing GDO
+  offers=offers.filter(o=>!NONGDO.has(norm(o.store)));
+  if(!offers.length){$('#status').innerHTML='Nessuna offerta trovata nei supermercati e discount con queste parole.';$('#res').style.display='none';return}
   // reparti: tengo quelli che pesano almeno il 6% o le prime due
   const cc={};offers.forEach(o=>cc[o.category||'altro']=(cc[o.category||'altro']||0)+1);
   const cats=Object.entries(cc).sort((a,b)=>b[1]-a[1]);
