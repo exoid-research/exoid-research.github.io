@@ -1,0 +1,77 @@
+{
+ "aggiornato": "2026-12-01",
+ "volantini": [
+  {
+   "insegna": "despar",
+   "fronte": "volantini/despar-1.jpg",
+   "retro": "volantini/despar-2.jpg",
+   "fonte": "https://www.prezzinvista.it/volantino-despar-da-sfogliare/"
+  },
+  {
+   "insegna": "bennet",
+   "fronte": "volantini/bennet-1.jpg",
+   "retro": "volantini/bennet-2.jpg",
+   "fonte": "https://www.prezzinvista.it/volantino-bennet-da-sfogliare/"
+  },
+  {
+   "insegna": "deco",
+   "fronte": "volantini/deco-1.jpg",
+   "retro": "volantini/deco-2.jpg",
+   "fonte": "https://www.prezzinvista.it/volantino-deco-da-sfogliare/"
+  },
+  {
+   "insegna": "crai",
+   "fronte": "volantini/crai-1.jpg",
+   "retro": "volantini/crai-2.jpg",
+   "fonte": "https://www.prezzinvista.it/volantino-crai-da-sfogliare/"
+  },
+  {
+   "insegna": "interspar",
+   "fronte": "volantini/interspar-1.jpg",
+   "retro": "volantini/interspar-2.jpg",
+   "fonte": "https://www.prezzinvista.it/volantino-interspar-da-sfogliare/"
+  },
+  {
+   "insegna": "eurospar",
+   "fronte": "volantini/eurospar-1.jpg",
+   "retro": "volantini/eurospar-2.jpg",
+   "fonte": "https://www.prezzinvista.it/volantino-eurospar-da-sfogliare/"
+  },
+  {
+   "insegna": "topsupermercati",
+   "fronte": "volantini/topsupermercati-1.jpg",
+   "retro": "volantini/topsupermercati-2.jpg",
+   "fonte": "https://www.prezzinvista.it/volantino-topsupermercati-da-sfogliare/"
+  },
+  {
+   "insegna": "pewex",
+   "fronte": "volantini/pewex-1.jpg",
+   "retro": "volantini/pewex-2.jpg",
+   "fonte": "https://www.prezzinvista.it/volantino-pewex-da-sfogliare/"
+  },
+  {
+   "insegna": "pim",
+   "fronte": "volantini/pim-1.jpg",
+   "retro": "volantini/pim-2.jpg",
+   "fonte": "https://www.prezzinvista.it/volantino-pim-da-sfogliare/"
+  },
+  {
+   "insegna": "dem",
+   "fronte": "volantini/dem-1.jpg",
+   "retro": "volantini/dem-2.jpg",
+   "fonte": "https://www.prezzinvista.it/volantino-dem-da-sfogliare/"
+  },
+  {
+   "insegna": "rossotono",
+   "fronte": "volantini/rossotono-1.jpg",
+   "retro": "volantini/rossotono-2.jpg",
+   "fonte": "https://www.prezzinvista.it/volantino-rossotono-da-sfogliare/"
+  },
+  {
+   "insegna": "elite",
+   "fronte": "volantini/elite-1.jpg",
+   "retro": "volantini/elite-2.jpg",
+   "fonte": "https://www.prezzinvista.it/volantino-elite-da-sfogliare/"
+  }
+ ]
+}
