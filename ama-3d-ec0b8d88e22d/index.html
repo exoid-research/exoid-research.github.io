@@ -21,6 +21,7 @@
   nav { display:flex; gap:6px; flex-wrap:wrap; }
   nav button { font-size:13px; padding:7px 14px; }
   #stage { top:58px; }
+  .shot .top, .shot .panel { display:none; } .shot #stage { top:0; } .shot { background:#fff; }
   .panel { position:fixed; right:16px; bottom:16px; width:300px; max-width:calc(100% - 32px); background:var(--card); backdrop-filter:blur(10px); -webkit-backdrop-filter:blur(10px); border:1px solid var(--line); border-radius:14px; padding:14px 14px 12px; font-size:13px; }
   .row { display:flex; align-items:center; gap:8px; margin:0 0 10px; }
   .row label.t { flex:0 0 76px; color:var(--muted); }
@@ -1219,17 +1220,6 @@
       x.fillStyle = g; x.fillRect(-RI, -RI, RI * 2, RI * 2);
     }
     const ink = bump ? '#000' : RED;   // segni incisi
-    // onde del segnale incise tono su tono: archi concentrici attorno alla O, più leggeri delle scritte
-    const OX = 4.2, OY = -4.6;
-    x.save(); x.lineCap = 'round';
-    [15, 18.6, 22.2, 25.8, 29.4, 33].forEach((r, i) => {
-      x.strokeStyle = bump ? `rgb(${170 + i * 10},${170 + i * 10},${170 + i * 10})` : `rgba(140,118,100,${0.06 - i * 0.007})`;
-      x.lineWidth = 0.55 - i * 0.03;
-      x.beginPath(); x.arc(OX, OY, r, -2.1 + i * 0.04, 0.55 - i * 0.06); x.stroke();
-    });
-    x.strokeStyle = bump ? '#b4b4b4' : 'rgba(140,118,100,.05)'; x.lineWidth = 0.4;
-    [1.5, 3.2].forEach(r => { x.beginPath(); x.arc(OX, OY, r, 0, Math.PI * 2); x.stroke(); });
-    x.restore();
     // AO (Plus Jakarta 800) e onde NFC, come nel file di stampa
     x.fillStyle = ink; x.strokeStyle = ink; x.lineJoin = 'round';
     x.font = '800 26.4px J'; x.textAlign = 'center'; x.textBaseline = 'alphabetic';
@@ -1556,7 +1546,7 @@
     const w = wrap.clientWidth, h = wrap.clientHeight;
     renderer.setSize(w, h, false); renderer.domElement.style.width = w + 'px'; renderer.domElement.style.height = h + 'px';
     camera.aspect = w / h;
-    if (w > 900) camera.setViewOffset(w, h, 150, 0, w, h); else camera.clearViewOffset();
+    if (w > 900 && !document.body.classList.contains('shot')) camera.setViewOffset(w, h, 150, 0, w, h); else camera.clearViewOffset();
     camera.updateProjectionMatrix();
   }
   window.addEventListener('resize', resize); resize();
@@ -1567,6 +1557,9 @@
   if (q.get('e')) { exT = ex = +q.get('e'); slider.value = ex * 100; layout(); }
   if (q.get('v') && views[q.get('v')]) camera.position.set(...views[q.get('v')]);
   if (!q.get('v') && !q.get('e')) document.querySelector('[data-ctx=telefono]').click();
+  else document.querySelectorAll('[data-ctx]').forEach(o => o.classList.toggle('on', o.dataset.ctx === 'solo'));
+  if (q.get('shot')) { document.body.classList.add('shot'); resize(); }
+  if (q.get('cam')) { camera.position.set(...q.get('cam').split(',').map(Number)); }
 
   let lastT = performance.now();
   function tick() {
